@@ -1,0 +1,42 @@
+@model TrilhaNetApiDesafio.Models.Tarefa
+
+@{
+    ViewData["Title"] = "Detalhes da Tarefa";
+}
+
+<h1>Detalhes</h1>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Titulo)
+        </dt>   
+        <dt class="col-sm-10">
+            @Html.DisplayFor(model => model.Titulo)
+        </dt>   
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Descricao)
+        </dt>   
+        <dt class="col-sm-10">
+            @Html.DisplayFor(model => model.Descricao)
+        </dt>   
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Data)
+        </dt>   
+        <dt class="col-sm-10">
+            @Html.DisplayFor(model => model.Data)
+        </dt>   
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Status)
+        </dt>   
+        <dt class="col-sm-10">
+            @Html.DisplayFor(model => model.Status)
+        </dt>   
+    </dl>
+</div>
+<form asp-action="Editar" asp-route-id="@Model.Id">
+    <input type="submit" value="Editar" class="btn btn-primary" />
+</form>    
+</hr>
+<br />
+<a asp-action="Index">Voltar</a>

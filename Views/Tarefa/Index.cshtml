@@ -1,0 +1,97 @@
+@model IEnumerable<TrilhaNetApiDesafio.Models.Tarefa>
+@{
+    ViewData["Title"] = "Listagem de tarefas";
+}
+<h2>Tarefas</h2>
+<p>
+    <a asp-action="Criar">Nova Tarefa</a>
+</p>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form asp-action="Index" method="get" class="row row-cols-lg-auto g-3 align-items-end">
+            
+            <div class="col-12">
+                <label class="form-label">Título</label>
+                <input type="text" name="buscaTitulo" class="form-control" placeholder="Título..." value="@Context.Request.Query["buscaTitulo"]" />
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">Descrição</label>
+                <input type="text" name="buscaDescricao" class="form-control" placeholder="Descrição..." value="@Context.Request.Query["buscaDescricao"]" />
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">Status</label>
+                <select name="buscaStatus" class="form-control" asp-items="Html.GetEnumSelectList<TrilhaNetApiDesafio.Models.EnumStatusTarefa>()">
+                    <option value="">Status</option>
+                </select>
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">De:</label>
+                <input type="date" name="dataInicio" class="form-control" value="@Context.Request.Query["dataInicio"]" />
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">Até:</label>
+                <input type="date" name="dataFim" class="form-control" value="@Context.Request.Query["dataFim"]" />
+            </div>
+
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">Filtrar</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Limpar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Titulo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Descricao)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Data)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model) 
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(model => item.Id)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Titulo)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Descricao)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Data)
+                </td>
+                <td>
+                    @Html.DisplayFor(model => item.Status)
+                </td>
+                <td>
+                    <a asp-action="Editar" asp-route-id="@item.Id">Editar</a> |
+                    <a asp-action="Detalhes" asp-route-id="@item.Id">Detalhes</a> |
+                    <a asp-action="Excluir" asp-route-id="@item.Id">Excluir</a>
+                </td>
+            </tr>
+        }  
+    </tbody>  
+</table>

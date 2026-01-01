@@ -1,0 +1,26 @@
+## Arquivos de compilação e binários
+[Bb]in/
+[Oo]bj/
+
+## Pastas do VS Code e Visual Studio
+.vscode/
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+
+## Pacotes NuGet
+*.nupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+
+## Arquivos de Publicação e Logs
+publish/
+*.log
+
+## Configurações locais (podem conter senhas ou strings de conexão pessoais)
+appsettings.Development.json
+
+## Arquivos do Sistema Operacional
+.DS_Store
+Thumbs.db
